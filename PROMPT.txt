@@ -1,0 +1,132 @@
+Act as an expert Front-End Developer specializing in efficient, minimal, and responsive web development.
+
+**TASK:** Revise the supplied existing single-file dashboard called "Training 2026" using HTML, CSS, and vanilla JavaScript, using the attached uiTask.mp4 reference video and the following specifications.
+
+ 1. STRICT CODE REQUIREMENTS
+
+- Generate exactly ONE standalone file named `index.html`, containing all HTML, CSS inside `<style>`, and JavaScript inside `<script>`.
+- No external libraries, frameworks, CDNs, images, fonts, or other files.
+- Prioritize code efficiency: use the minimum practical number of HTML elements, CSS rules, and JavaScript statements without losing functionality.
+- Use CSS Grid directly on the `body` element to create the layout, using semantic elements (`header`, `aside`, `main`, `footer`). Avoid unnecessary wrappers; use zero `<div>` elements if possible, maximum two.
+- Avoid duplicate code, use CSS variables where beneficial, reusable styles, pseudo-elements, and event delegation when appropriate.
+- The page must work offline by simply opening `index.html`.
+
+ 2. PAGE LAYOUT
+
+Create a full-height dashboard with four main regions:
+
+- **Header:** A horizontal dark-red bar (#950000), approximately 50px high, covering the entire top.
+- **Sidebar:** A light-gray (#f2f2f2) vertical navigation panel on the left, approximately 220px wide, below the header.
+- **Main:** White content area filling the remaining space, independently scrollable.
+- **Footer:** A slim bar across the bottom with centered copyright text: "© 2026 Training 2026. All rights reserved."
+
+The page should use nearly the entire browser viewport without unnecessary outer margins.
+
+ 3. HEADER
+
+On the left, display a small white square logo containing an academic/graduation-style symbol, followed by the bold text "Training 2026".
+
+On the right, display three compact, horizontally aligned buttons with small inline SVG icons:
+
+- "العربية" with a globe icon.
+- "+ Add content".
+- "Clear content" with a trash icon.
+
+Use white text and subtle hover effects. Keep the design simple and compact.
+
+ 4. SIDEBAR
+
+Display these navigation items vertically, each with a small colorful inline SVG icon (never emoji):
+
+Dashboard, HTML Editor, CSS Styles, JS Console, Components, Templates, Snippets, Projects, Live Preview, Responsive Design, Color Palette, Typography, Animations, Debugger, Settings.
+
+Use small fonts, comfortable spacing, hover effects, and a visible selected state. The sidebar must scroll independently if necessary.
+
+ 5. HERO SECTION
+
+At the top of the main area, create a wide, approximately 300px-high hero section split into two equal columns:
+
+**Left column:**
+
+- Deep red background with a subtle gradient.
+- Centered white bold serif heading: "CSS Animation".
+- Several semi-transparent red and pink rounded squares of different sizes, including both filled and outlined squares with asymmetric rounded corners.
+- Animate the squares continuously with continuous right-to-left drifting and subtle scaling effects using CSS keyframes.
+- Keep the decorative shapes behind the heading.
+
+**Right column:**
+
+- Very light-gray background.
+- A centered, visually recognizable anatomical human heart with actual 3D geometry, visible ventricles and vessels (not a simple emoji or Valentine's heart).
+- Generate a self-contained anatomical approximation with procedural meshes, surface vessels and lighting using native WebGL. Provide a Canvas 2D software renderer for the same geometry if WebGL is unavailable; retain inline SVG as a last-resort fallback. No external model files or libraries.
+- Animate the anatomical heart with continuous 360-degree rotation at approximately the speed seen in the video. Allow dragging to rotate, scrolling to zoom, and double-click to reset.
+
+ 6. MAIN CONTENT
+
+Directly below the hero section, create a white article area with approximately 15px padding.
+
+Main heading: "HTML, CSS & JavaScript"
+
+Introductory paragraph:
+"The web platform is built on three complementary technologies. Each has a distinct job, and together they form every page you browse."
+
+Then create three vertically stacked sections:
+
+**HTML**
+
+- Bold section heading.
+- A red square badge containing "HTML" in white.
+- A short explanatory paragraph about HTML providing the structure of webpages.
+
+**CSS**
+
+- Bold section heading.
+- A blue square badge containing "CSS" in white.
+- A paragraph explaining styling, layouts, responsiveness, and typography.
+
+**JavaScript**
+
+- Bold section heading.
+- A yellow square badge containing "JS".
+- A paragraph explaining dynamic behavior and interactivity.
+
+Finish with a heading "How they work together" and a short explanation.
+
+Preserve a simple document-like appearance with serif article typography rather than a card-based redesign.
+
+ 7. JAVASCRIPT FUNCTIONALITY
+
+Implement these interactions using minimal, clean JavaScript:
+
+1. Clicking "Add content" dynamically inserts a new numbered content entry (Update 1, Update 2, etc.) into the main content area.
+2. Clicking "Clear content" removes all dynamically added entries without deleting the original content.
+3. A circular dark-red floating "+" button near the bottom-right corner performs the same action as "Add content".
+4. Clicking "العربية" toggles the document between LTR and RTL, moves the sidebar to the opposite side, reverses the hero columns, and switches the language button label between "العربية" and "English".
+5. Sidebar links visually indicate the selected item. Dashboard, HTML Editor, CSS Styles, and JS Console should scroll to their corresponding sections.
+6. Keep the footer visible while the main content scrolls.
+
+8. RESPONSIVE BEHAVIOR
+
+- Desktop: full sidebar and two-column hero.
+- Tablet: adapt spacing and widths smoothly.
+- Mobile: stack the hero columns, provide a toggleable sidebar, and ensure the header buttons remain usable.
+- Avoid horizontal overflow.
+- Support accessible controls and reduced-motion preferences.
+
+ 9. STUDENT INFORMATION
+
+Include student attribution both in an HTML comment and visibly in the footer:
+
+Student Name: Shahd Al Thawabtah
+Student ID: 202404932. Include this ID in the HTML comment and visible footer.
+
+FINAL INSTRUCTIONS
+
+The result must be visually polished but faithful to the exact layout and colors described above. Do not add unnecessary features or redesign the page.
+
+Prioritize functional completeness, efficient CSS Grid layout, minimal HTML structure, concise JavaScript, and readable code.
+
+
+Preserve the supplied dashboard’s original add/clear interactions, educational content and responsive layout, but refine alignment, colors, typography and animation against the reference. Keep everything in index.html and provide this prompt separately for submission. Test add/clear, floating button, RTL/LTR and mobile navigation.
+
+Revision record: This prompt consolidates the requested original specifications and subsequent revision instructions. The final code was adapted from an existing dashboard in multiple steps, rather than generated from scratch in a single prompt. The procedural 3D heart approximates the model in the reference video; the original model asset was not supplied.

@@ -1,0 +1,1049 @@
+
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Training 2026 Dashboard</title>
+
+<!--
+Student Name: Shahd Al Thawabtah
+Student ID: 202404932
+-->
+
+<style>
+:root {
+    --red: #950000;
+    --side: 220px;
+    --gray: #f2f2f2;
+    --line: #e5e1e1;
+    --ink: #282323;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; }
+
+body {
+    height: 100vh;
+    height: 100dvh;
+    display: grid;
+    grid-template-columns: var(--side) minmax(0, 1fr);
+    grid-template-rows: 50px minmax(0, 1fr) 35px;
+    grid-template-areas:
+        "header header"
+        "sidebar main"
+        "footer footer";
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+    color: var(--ink);
+}
+
+/* Grid follows the document direction automatically. */
+
+/* Header */
+header {
+    grid-area: header;
+    background: var(--red);
+    color: white;
+    box-shadow: 0 2px 8px #45000024;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 15px;
+    min-width: 0;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 17px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.logo {
+    display: grid;
+    place-items: center;
+    width: 33px;
+    height: 33px;
+    background: white;
+    border-radius: 6px;
+}
+
+.logo svg {
+    width: 27px;
+    fill: var(--red);
+}
+
+.actions {
+    margin-inline-start: auto;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+header button {
+    border: 1px solid #ffffff45;
+    border-radius: 6px;
+    background: #ffffff12;
+    color: white;
+    font: inherit;
+    font-size: 12px;
+    padding: 7px 10px;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+header button:hover { background: #ffffff30; }
+header button:focus-visible, a:focus-visible, .floating:focus-visible {
+    outline: 3px solid #f4b942;
+    outline-offset: 2px;
+}
+
+#menu { display: none; }
+
+/* Sidebar */
+aside {
+    grid-area: sidebar;
+    min-height: 0;
+    overflow-y: auto;
+    background: var(--gray);
+    border-inline-end: 1px solid var(--line);
+    padding: 14px 10px;
+}
+
+nav {
+    display: grid;
+    gap: 3px;
+}
+
+nav a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 38px;
+    padding: 9px 12px;
+    color: #444;
+    text-decoration: none;
+    font-size: 13px;
+    border-radius: 7px;
+    border-inline-start: 3px solid transparent;
+    transition: background .2s;
+}
+
+.ui-icon { width: 17px; height: 17px; flex: 0 0 auto; }
+header button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+header button .ui-icon { width: 14px; height: 14px; }
+.floating .ui-icon { width: 24px; height: 24px; }
+.heart-stage { width: 100%; height: 100%; min-height: 240px; display: grid; place-items: center; position: relative; overflow: hidden; }
+#heart3d { width: 100%; height: 100%; position: absolute; inset: 0; cursor: grab; touch-action: pan-y; }
+#heart3d:active { cursor: grabbing; }
+#heart3d[hidden], .heart[hidden] { display: none; }
+
+
+nav a:hover { background: #e4e4e4; }
+
+nav a[aria-current="page"] {
+    background: #f3dfe0;
+    border-inline-start-color: var(--red);
+    color: var(--red);
+    font-weight: bold;
+}
+
+/* Main */
+main {
+    grid-area: main;
+    min-width: 0;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: white;
+    scroll-behavior: smooth;
+}
+
+/* Hero */
+.hero {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: clamp(300px, 40vh, 390px);
+    border-bottom: 1px solid var(--line);
+}
+
+.hero-left {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(155deg, #a90808, #850000 60%, #790000);
+}
+
+.hero-left h1 {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    color: white;
+    font: bold clamp(20px, 2vw, 26px) Georgia, serif;
+    text-align: center;
+    text-shadow: 0 2px 8px #45000055;
+}
+
+.shape {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--s);
+    aspect-ratio: 1;
+    border-radius: 4px 30% 4px 30%;
+    background: #f6a0a544;
+    animation: float 14s linear infinite;
+    animation-delay: var(--d, 0s);
+}
+
+.shape.outline {
+    background: transparent;
+    border: 3px solid #ffb2be55;
+}
+
+@keyframes float {
+    0% { transform: translateX(65vw) scale(.92); }
+    100% { transform: translateX(-65vw) scale(1.08); }
+}
+
+.hero-right {
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background: #f3f3f3;
+    perspective: 800px;
+}
+
+.heart {
+    width: min(80%, 270px);
+    height: 285px;
+    overflow: visible;
+    filter: drop-shadow(0 10px 10px #6b252530);
+    animation: heartbeat 5s ease-in-out infinite;
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: rotateY(-16deg) rotateZ(-3deg) scale(.97);
+    }
+    45% {
+        transform: rotateY(18deg) rotateZ(3deg) scale(1.06);
+    }
+    55% {
+        transform: rotateY(14deg) rotateZ(2deg) scale(1.02);
+    }
+    65% {
+        transform: rotateY(9deg) scale(1.07);
+    }
+}
+
+/* Article */
+.content {
+    padding: 14px 15px 70px;
+    max-width: none;
+    font-family: Georgia, "Times New Roman", serif;
+    line-height: 1.65;
+}
+
+.content h1 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    line-height: 1.3;
+}
+
+.content h2 {
+    margin: 12px 0 8px;
+    font-size: 19px;
+}
+
+.content h3 { margin-bottom: 5px; }
+
+.content p {
+    margin: 6px 0 10px;
+    font-size: 14px;
+}
+
+.tech {
+    display: flow-root;
+    margin-bottom: 2px;
+    padding-bottom: 0;
+    scroll-margin-top: 12px;
+}
+
+.tech-badge {
+    float: left;
+    display: grid;
+    place-items: center;
+    width: 70px;
+    height: 70px;
+    margin: 0 15px 8px 0;
+    color: white;
+    font: bold 21px Arial, sans-serif;
+    border-radius: 7px;
+    box-shadow: 0 3px 8px #00000014;
+}
+
+html[dir="rtl"] .tech-badge {
+    float: right;
+    margin: 0 0 8px 15px;
+}
+
+.html-badge { background: #db392b; }
+.css-badge  { background: #3249ce; }
+.js-badge   { background: #f4d94c; color: #29251b; }
+
+.update {
+    border: 1px solid var(--line);
+    border-inline-start: 3px solid var(--red);
+    border-radius: 6px;
+    background: #fcf8f8;
+    margin-top: 10px;
+    padding: 10px 14px;
+    animation: appear .3s ease-out;
+}
+
+.update h3 { color: var(--red); margin-top: 0; }
+.update p { margin-bottom: 0; }
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* Footer */
+footer {
+    grid-area: footer;
+    display: grid;
+    place-items: center;
+    padding: 5px 10px;
+    border-top: 1px solid #ddd;
+    background: #f5f5f5;
+    color: #555;
+    text-align: center;
+    font-size: 11px;
+}
+
+footer small { font-size: inherit; }
+footer span { margin-inline-start: 12px; }
+
+/* Floating button */
+.floating {
+    position: fixed;
+    right: 22px;
+    bottom: 52px;
+    z-index: 5;
+    display: grid;
+    place-items: center;
+    width: 51px;
+    height: 51px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--red);
+    color: white;
+    font: 32px Arial, sans-serif;
+    cursor: pointer;
+    box-shadow: 0 4px 12px #0003;
+    transition: transform .2s, background .2s;
+}
+
+.floating:hover {
+    background: #b50000;
+    transform: scale(1.09);
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+    :root { --side: 185px; }
+    nav a { gap: 8px; padding-inline: 8px; }
+    .content { padding-inline: 15px; }
+}
+
+@media (max-width: 680px) {
+    body {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: 78px minmax(0, 1fr) 46px;
+        grid-template-areas: "header" "main" "footer";
+    }
+
+    header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        grid-template-rows: 30px 29px;
+        gap: 4px;
+        padding: 6px 10px;
+    }
+
+    .brand { grid-column: 1; grid-row: 1; font-size: 15px; }
+    .logo { width: 28px; height: 28px; }
+    .logo svg { width: 23px; }
+
+    #menu {
+        display: block;
+        grid-column: 2;
+        grid-row: 1;
+        font-size: 18px;
+        padding: 3px 9px;
+    }
+
+    .actions {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        justify-self: end;
+        margin: 0;
+        gap: 5px;
+    }
+
+    .actions button { font-size: 11px; padding: 5px 8px; }
+
+    aside {
+        position: fixed;
+        z-index: 10;
+        top: 78px;
+        bottom: 46px;
+        left: 0;
+        width: min(240px, 80vw);
+        box-shadow: 4px 0 12px #0002;
+        transform: translateX(-105%);
+        visibility: hidden;
+        transition: transform .25s, visibility .25s;
+    }
+
+    aside.open { transform: translateX(0); visibility: visible; }
+
+    html[dir="rtl"] aside {
+        left: auto;
+        right: 0;
+        transform: translateX(105%);
+    }
+
+    html[dir="rtl"] aside.open { transform: translateX(0); }
+
+    .hero { grid-template-columns: minmax(0, 1fr); }
+    .hero-left { min-height: 220px; }
+    .hero-right { min-height: 250px; }
+    .heart { height: 240px; width: 220px; }
+    .content h1 { font-size: 26px; }
+    .content h2 { font-size: 21px; }
+    .content p { font-size: 14px; }
+    footer span { display: block; margin: 2px 0 0; }
+    .floating { bottom: 62px; right: 15px; }
+    html[dir="rtl"] .hero-right { order: -1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+.tech p { display: flex; align-items: center; gap: 14px; }
+.tech-badge, html[dir="rtl"] .tech-badge { float: none; flex-shrink: 0; margin: 0; }
+@media (max-width: 680px) { .tech p { align-items: flex-start; } .hero-left h1 { font-size: 22px; } }
+</style>
+</head>
+
+<body>
+
+<header>
+    <span class="brand">
+        <span class="logo" aria-hidden="true">
+            <svg viewBox="0 0 48 48">
+                <path d="M24 5 2 16l22 11 18-9v12h3V16L24 5Zm-13 20v10c8 7 18 7 26 0V25l-13 7-13-7Z"/>
+            </svg>
+        </span>
+        Training 2026
+    </span>
+
+    <button id="menu" type="button" data-action="menu"
+            aria-label="Toggle navigation" aria-controls="sidebar"
+            aria-expanded="false"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16 M4 12h16 M4 18h16"/></svg></button>
+
+    <section class="actions" aria-label="Dashboard actions">
+        <button id="language" type="button" data-action="language"
+                aria-label="Switch language direction"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M3 12h18 M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18z"/></svg><span id="language-label">العربية</span></button>
+        <button type="button" data-action="add"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14 M5 12h14"/></svg>Add content</button>
+        <button type="button" data-action="clear"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16 M9 7V4h6v3 M6 7l1 14h10l1-14 M10 11v6 M14 11v6"/></svg>Clear content</button>
+    </section>
+</header>
+
+<aside id="sidebar" aria-label="Sidebar navigation">
+    <nav aria-label="Main navigation">
+        <a href="#dashboard" data-target="dashboard" aria-current="page"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="#577bc1" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z"/></svg>Dashboard</a>
+        <a href="#html" data-target="html"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="#45a486" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5 3 12l6 7 M15 5l6 7-6 7"/></svg>HTML Editor</a>
+        <a href="#css" data-target="css"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="#d5a04a" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4-1L20 7l-4-4L4 15z M13 6l4 4"/></svg>CSS Styles</a>
+        <a href="#javascript" data-target="javascript"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="#bb6389" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3z M7 8l4 4-4 4 M13 16h4"/></svg>JS Console</a>
+        <a href="#components"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="#527fb4" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h11v11H3z M10 10h11v11H10z"/></svg>Components</a>
+        <a href="#templates"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="#53a88d" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h18v16H3z M10 4v16"/></svg>Templates</a>
+        <a href="#snippets"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="#ce9e55" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z M14 3v5h5 M9 12h7 M9 16h7"/></svg>Snippets</a>
+        <a href="#projects"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="#bf6288" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h7l2 3h9v12H3z"/></svg>Projects</a>
+        <a href="#preview"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="#6485b6" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"/></svg>Live Preview</a>
+        <a href="#responsive"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="#48a58f" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h13v12H3z M7 20h5 M9 16v4 M17 9h4v12h-4z"/></svg>Responsive Design</a>
+        <a href="#colors"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="#d19c43" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18h2a2 2 0 0 0 1-4c-1-1 0-2 2-2h2a2 2 0 0 0 2-2 9 9 0 0 0-9-10z M7 10h.1 M11 7h.1 M15 9h.1"/></svg>Color Palette</a>
+        <a href="#typography"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="#b65b92" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 19 8 5l6 14 M4 14h8 M16 12c3-3 6 0 6 3v4 M22 15c-7-2-7 5 0 4"/></svg>Typography</a>
+        <a href="#animations"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="#6489c3" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9 M12 3v5h5 M12 8l5-5 M12 10l4 2-4 2z"/></svg>Animations</a>
+        <a href="#debugger"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="#4ba991" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10h10v6a5 5 0 0 1-10 0z M9 10V7a3 3 0 0 1 6 0v3 M3 9l4 3 M3 16h4 M4 21l4-3 M21 9l-4 3 M21 16h-4 M20 21l-4-3 M12 10v11"/></svg>Debugger</a>
+        <a href="#settings"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="#d5a14f" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v3 M12 18v3 M3 12h3 M18 12h3 M5.6 5.6l2.1 2.1 M16.3 16.3l2.1 2.1 M18.4 5.6l-2.1 2.1 M7.7 16.3l-2.1 2.1 M17 12a5 5 0 1 1-10 0 5 5 0 0 1 10 0z"/></svg>Settings</a>
+    </nav>
+</aside>
+
+<main id="dashboard">
+
+    <section class="hero" aria-label="CSS animation demonstration">
+
+        <section class="hero-left">
+            <span class="shape" style="--x:8%;--y:18%;--s:145px;--d:-7s" aria-hidden="true"></span>
+            <span class="shape outline" style="--x:64%;--y:20%;--s:230px;--d:-5s" aria-hidden="true"></span>
+            <span class="shape" style="--x:28%;--y:65%;--s:100px;--d:-9s" aria-hidden="true"></span>
+            <span class="shape outline" style="--x:75%;--y:69%;--s:60px;--d:-12s" aria-hidden="true"></span>
+            <span class="shape" style="--x:43%;--y:0%;--s:170px;--d:-8s" aria-hidden="true"></span>
+            <span class="shape outline" style="--x:3%;--y:75%;--s:45px;--d:-3s" aria-hidden="true"></span>
+            <h1>CSS Animation</h1>
+        </section>
+
+        <section class="hero-right" aria-label="Animated anatomical heart">
+
+            <section class="heart-stage"><canvas id="heart3d" hidden role="img" aria-label="Rotating 3D anatomical heart; drag to rotate, scroll to zoom"></canvas>
+            <svg class="heart" viewBox="0 0 320 340"
+                 xmlns="http://www.w3.org/2000/svg"
+                 role="img" aria-labelledby="heart-title">
+                <title id="heart-title">Rotating anatomical human heart illustration</title>
+
+                <defs>
+                    <linearGradient id="muscle" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#ef9998"/>
+                        <stop offset=".3" stop-color="#c95259"/>
+                        <stop offset=".7" stop-color="#a52c3d"/>
+                        <stop offset="1" stop-color="#691b33"/>
+                    </linearGradient>
+
+                    <linearGradient id="muscleSide" x1="0" y1="0" x2="1" y2=".8">
+                        <stop offset="0" stop-color="#f4aaa3"/>
+                        <stop offset=".5" stop-color="#c44952"/>
+                        <stop offset="1" stop-color="#842638"/>
+                    </linearGradient>
+
+                    <linearGradient id="artery" x1="0" y1="0" x2="1" y2="0">
+                        <stop offset="0" stop-color="#852c40"/>
+                        <stop offset=".45" stop-color="#de6464"/>
+                        <stop offset=".8" stop-color="#f39b87"/>
+                        <stop offset="1" stop-color="#982c39"/>
+                    </linearGradient>
+
+                    <linearGradient id="vein" x1="0" y1="0" x2="1" y2="1">
+                        <stop offset="0" stop-color="#8cc4cf"/>
+                        <stop offset=".45" stop-color="#417b9f"/>
+                        <stop offset="1" stop-color="#29446e"/>
+                    </linearGradient>
+                </defs>
+
+                <!-- Major blood vessels behind the heart -->
+                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+
+                    <!-- Superior vena cava -->
+                    <path d="M122 134 C118 103 110 69 116 39"
+                          stroke="#294c76" stroke-width="37"/>
+                    <path d="M122 134 C118 103 110 69 116 39"
+                          stroke="url(#vein)" stroke-width="31"/>
+                    <path d="M107 43 C110 62 113 81 116 98"
+                          stroke="#b4d6df" stroke-width="5" opacity=".65"/>
+
+                    <!-- Aortic arch -->
+                    <path d="M172 143 C184 116 182 87 181 65
+                             C180 40 198 27 219 43
+                             C238 57 243 73 238 94"
+                          stroke="#852739" stroke-width="39"/>
+                    <path d="M172 143 C184 116 182 87 181 65
+                             C180 40 198 27 219 43
+                             C238 57 243 73 238 94"
+                          stroke="url(#artery)" stroke-width="33"/>
+
+                    <!-- Branches of aorta -->
+                    <path d="M198 39 197 17 M217 45 230 25 M235 61 257 50"
+                          stroke="#9c3444" stroke-width="16"/>
+                    <path d="M198 39 197 17 M217 45 230 25 M235 61 257 50"
+                          stroke="#e37b77" stroke-width="11"/>
+
+                    <!-- Pulmonary blood vessels -->
+                    <path d="M146 134 C130 101 112 79 83 82
+                             C61 84 51 100 43 119"
+                          stroke="#284a71" stroke-width="32"/>
+                    <path d="M146 134 C130 101 112 79 83 82
+                             C61 84 51 100 43 119"
+                          stroke="url(#vein)" stroke-width="26"/>
+
+                    <path d="M180 142 C199 108 225 97 268 106"
+                          stroke="#28496a" stroke-width="28"/>
+                    <path d="M180 142 C199 108 225 97 268 106"
+                          stroke="url(#vein)" stroke-width="22"/>
+
+                    <!-- Pulmonary veins -->
+                    <path d="M212 142 C239 125 259 134 279 146"
+                          stroke="#9e384b" stroke-width="19"/>
+                    <path d="M208 149 C234 151 255 167 269 182"
+                          stroke="#d66668" stroke-width="15"/>
+                </g>
+
+                <!-- Main cardiac muscle -->
+                <path d="M129 111
+                         C109 92 87 94 75 111
+                         C59 131 66 159 75 180
+                         C77 205 91 225 103 245
+                         C113 264 130 286 150 305
+                         C163 316 181 296 192 278
+                         C211 254 228 225 234 194
+                         C244 175 246 148 231 124
+                         C220 101 190 91 173 102
+                         C153 116 145 120 129 111 Z"
+                      fill="url(#muscle)"
+                      stroke="#842d3d" stroke-width="3"/>
+
+                <!-- Anatomical muscle structures -->
+                <path d="M128 124
+                         C101 112 79 132 84 157
+                         C90 184 111 198 127 214
+                         C146 237 148 270 156 301
+                         C121 280 93 240 81 204
+                         C65 174 68 143 81 119
+                         C91 105 110 103 128 124Z"
+                      fill="url(#muscleSide)" opacity=".94"/>
+
+                <path d="M166 128
+                         C189 112 217 122 226 147
+                         C238 184 215 232 192 270
+                         C186 282 171 298 158 304
+                         C175 258 186 224 179 188
+                         C173 164 156 147 166 128Z"
+                      fill="#7d2437" opacity=".48"/>
+
+                <!-- Upper chambers -->
+                <path d="M131 118
+                         C106 102 92 116 96 142
+                         C98 164 122 179 140 178
+                         C156 174 158 145 145 130Z"
+                      fill="#e47f80" stroke="#9b3c48" stroke-width="2"/>
+
+                <path d="M187 116
+                         C205 107 223 117 228 139
+                         C233 160 215 178 198 178
+                         C185 171 176 133 187 116Z"
+                      fill="#be4650" stroke="#873142" stroke-width="2"/>
+
+                <!-- Right ventricular contour -->
+                <path d="M97 177
+                         C122 185 148 199 160 230
+                         C167 249 161 277 153 297"
+                      fill="none" stroke="#f19b91"
+                      stroke-width="10" stroke-linecap="round" opacity=".58"/>
+
+                <!-- Pulmonary trunk in front -->
+                <path d="M155 162 C146 143 150 119 165 102
+                         C177 89 194 87 210 89"
+                      fill="none" stroke="#284c74"
+                      stroke-width="27" stroke-linecap="round"/>
+
+                <path d="M155 162 C146 143 150 119 165 102
+                         C177 89 194 87 210 89"
+                      fill="none" stroke="url(#vein)"
+                      stroke-width="21" stroke-linecap="round"/>
+
+                <path d="M160 151 C158 127 167 110 184 102"
+                      fill="none" stroke="#a1d0d6"
+                      stroke-width="4" stroke-linecap="round" opacity=".65"/>
+
+                <!-- Coronary arteries and surface veins -->
+                <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M96 178 C128 183 160 198 181 221
+                             C194 236 194 254 184 280"
+                          stroke="#752a43" stroke-width="8"/>
+
+                    <path d="M96 178 C128 183 160 198 181 221
+                             C194 236 194 254 184 280"
+                          stroke="#ec8b84" stroke-width="4"/>
+
+                    <path d="M139 192 C126 214 128 235 141 258"
+                          stroke="#9e344b" stroke-width="6"/>
+
+                    <path d="M181 219 C206 207 220 190 224 166"
+                          stroke="#d87570" stroke-width="6"/>
+
+                    <path d="M174 226 C163 243 159 261 158 279"
+                          stroke="#6c4c75" stroke-width="5"/>
+
+                    <path d="M113 202 C104 218 110 235 120 246"
+                          stroke="#f2b0a2" stroke-width="3"/>
+
+                    <path d="M199 183 C213 174 218 161 214 145"
+                          stroke="#e98782" stroke-width="3"/>
+                </g>
+
+                <!-- Highlights -->
+                <path d="M86 130 C78 148 81 160 88 171"
+                      fill="none" stroke="#ffd1bc"
+                      stroke-width="5" opacity=".5"
+                      stroke-linecap="round"/>
+
+                <path d="M209 205 C204 227 197 244 188 257"
+                      fill="none" stroke="#ef9290"
+                      stroke-width="4" opacity=".5"
+                      stroke-linecap="round"/>
+            </svg>
+            </section>
+
+        </section>
+    </section>
+
+    <article class="content">
+
+        <h1>HTML, CSS &amp; JavaScript</h1>
+
+        <p>
+            The web platform is built on three complementary technologies.
+            Each has a distinct job, and together they form every page you browse.
+        </p>
+
+        <section id="html" class="tech">
+            <h2>HTML</h2>
+            <p>
+                <span class="tech-badge html-badge" aria-label="HTML">HTML</span>
+                HTML (HyperText Markup Language) provides the structure of web pages.
+                It defines headings, paragraphs, images, links, forms, and other
+                elements using semantic tags. HTML forms the foundation of every
+                website and helps browsers understand how content is organized.
+            </p>
+        </section>
+
+        <section id="css" class="tech">
+            <h2>CSS</h2>
+            <p>
+                <span class="tech-badge css-badge" aria-label="CSS">CSS</span>
+                CSS (Cascading Style Sheets) controls the visual appearance of
+                web pages. It defines colors, fonts, spacing, positioning, and
+                layouts. CSS also makes websites responsive across different
+                screen sizes and supports animations, transitions, and
+                beautiful typography.
+            </p>
+        </section>
+
+        <section id="javascript" class="tech">
+            <h2>JavaScript</h2>
+            <p>
+                <span class="tech-badge js-badge" aria-label="JavaScript">JS</span>
+                JavaScript is a programming language that adds dynamic behavior
+                and interactivity to websites. It allows developers to respond
+                to user actions, update page content, validate forms, process
+                data, and create interactive applications without reloading
+                the entire page.
+            </p>
+        </section>
+
+        <section>
+            <h2>How they work together</h2>
+            <p>
+                HTML creates the structure, CSS determines the presentation,
+                and JavaScript provides the functionality. Together, these
+                technologies turn a simple document into an interactive,
+                responsive, and engaging web experience.
+            </p>
+        </section>
+
+        <section id="updates" aria-label="Dynamically added content" aria-live="polite"></section>
+
+    </article>
+
+</main>
+
+<footer>
+    <small>
+        © 2026 Training 2026. All rights reserved.
+        <span>Student: Shahd Al Thawabtah · ID: 202404932</span>
+    </small>
+</footer>
+
+<button class="floating" type="button" data-action="add"
+        aria-label="Add new content" title="Add content"><svg class="ui-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14 M5 12h14"/></svg></button>
+
+<script>
+const $ = selector => document.querySelector(selector);
+const sidebar = $('#sidebar');
+const menu = $('#menu');
+const main = $('main');
+const updates = $('#updates');
+const language = $('#language');
+const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+const mobile = matchMedia('(max-width: 680px)');
+const closeMenu = (restoreFocus = false) => {
+    sidebar.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+    if (restoreFocus && mobile.matches) menu.focus();
+};
+mobile.addEventListener('change', () => closeMenu());
+let count = 0;
+
+document.addEventListener('click', event => {
+    const button = event.target.closest('[data-action]');
+
+    if (button) {
+        switch (button.dataset.action) {
+            case 'add': {
+                const entry = document.createElement('article');
+                entry.className = 'update';
+                entry.innerHTML = `<h3>Update ${++count}</h3><p>New content added to Training 2026.</p>`;
+                updates.append(entry);
+                entry.scrollIntoView({ behavior: motion(), block: 'nearest' });
+                break;
+            }
+
+            case 'clear':
+                updates.replaceChildren();
+                count = 0;
+                break;
+
+            case 'language': {
+                const rtl = document.documentElement.dir !== 'rtl';
+                document.documentElement.dir = rtl ? 'rtl' : 'ltr';
+                document.documentElement.lang = rtl ? 'ar' : 'en';
+                $('#language-label').textContent = rtl ? 'English' : 'العربية';
+                language.setAttribute('aria-label', rtl ? 'Switch to English layout' : 'Switch to Arabic layout');
+                break;
+            }
+
+            case 'menu': {
+                const open = sidebar.classList.toggle('open');
+                menu.setAttribute('aria-expanded', String(open));
+                break;
+            }
+        }
+    }
+
+    const link = event.target.closest('aside a');
+
+    if (link) {
+        event.preventDefault();
+
+        sidebar.querySelector('[aria-current="page"]')
+            ?.removeAttribute('aria-current');
+
+        link.setAttribute('aria-current', 'page');
+
+        const target = link.dataset.target;
+
+        if (target === 'dashboard') {
+            main.scrollTo({ top: 0, behavior: motion() });
+        } else if (target) {
+            document.getElementById(target)
+                .scrollIntoView({ behavior: motion(), block: 'start' });
+        }
+
+        closeMenu(mobile.matches);
+    } else if (!button && sidebar.classList.contains('open') && !sidebar.contains(event.target)) {
+        closeMenu();
+    }
+});
+
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && sidebar.classList.contains('open')) closeMenu(true);
+});
+// Self-contained 3D heart: procedural surface meshes, coronary vessels and lighting.
+(() => {
+    const canvas = $('#heart3d'), fallback = $('.heart');
+    const gl = canvas.getContext('webgl', {alpha:true, antialias:true});
+    const V = [], N = [], C = [], I = [];
+    const add = (a,b) => a.map((v,i)=>v+b[i]);
+    const sub = (a,b) => a.map((v,i)=>v-b[i]);
+    const mul = (a,k) => a.map(v=>v*k);
+    const dot = (a,b) => a.reduce((s,v,i)=>s+v*b[i],0);
+    const cross = (a,b) => [a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+    const unit = a => mul(a,1/(Math.hypot(...a)||1));
+    const mix = (a,b,t) => a.map((v,i)=>v+(b[i]-v)*t);
+    const PI = Math.PI;
+    function mesh(rows, cols, point, normal, color) {
+        const base=V.length/3;
+        for(let i=0;i<=rows;i++) for(let j=0;j<=cols;j++) {
+            const u=i/rows,v=j/cols,p=point(u,v);
+            V.push(...p); N.push(...normal(u,v,p)); C.push(...color(u,v,p));
+        }
+        for(let i=0;i<rows;i++) for(let j=0;j<cols;j++) {
+            const a=base+i*(cols+1)+j,b=a+cols+1;
+            I.push(a,b,a+1,a+1,b,b+1);
+        }
+    }
+    // Pear-shaped ventricular myocardium, asymmetric lobes and tapered apex.
+    function body(u,v) {
+        const t=PI*(.002+.996*u), a=2*PI*v;
+        const r=Math.sin(t)*(1+.24*Math.cos(t));
+        const groove=1-.095*Math.exp(-Math.pow(Math.sin(a+.3+u*.75)*8,2))*Math.sin(t);
+        const ripple=1+.025*Math.sin(5*a+3*t)+.012*Math.cos(9*a-4*t);
+        return [.20-.41*Math.cos(t)+.80*r*Math.cos(a)*groove*ripple,
+                -.27+1.12*Math.cos(t)+.045*Math.sin(a*3)*r,
+                .65*r*Math.sin(a)*groove*ripple];
+    }
+    const bodyNormal=(u,v,p)=>{
+        const n=unit(cross(sub(body(Math.min(1,u+.0003),v),body(Math.max(0,u-.0003),v)),sub(body(u,v+.0003),body(u,v-.0003))));
+        const outward=sub(p,[.20-.41*Math.cos(PI*u),-.27+1.12*Math.cos(PI*u),0]);
+        return dot(n,outward)<0?mul(n,-1):n;
+    };
+    const muscle=(u,v,p)=>{
+        const pale=Math.max(0,Math.sin(2*PI*v+.35)*.5+.48)*(.65+.35*Math.cos(PI*u));
+        const m=mix([.55,.16,.18],[.77,.48,.40],pale);
+        const grain=.026*Math.sin(35*u+60*v)*Math.cos(52*u-28*v);
+        return m.map(x=>x+grain);
+    };
+    mesh(gl?64:26,gl?96:40,body,bodyNormal,muscle);
+    function ellipsoid(center,radii,color,tilt=0) {
+        const rot=p=>[p[0]*Math.cos(tilt)-p[1]*Math.sin(tilt),p[0]*Math.sin(tilt)+p[1]*Math.cos(tilt),p[2]];
+        const dir=(u,v)=>[Math.sin(PI*u)*Math.cos(2*PI*v),Math.cos(PI*u),Math.sin(PI*u)*Math.sin(2*PI*v)];
+        mesh(gl?28:12,gl?40:20,(u,v)=>add(center,rot(dir(u,v).map((x,i)=>x*radii[i]))),(u,v)=>unit(rot(dir(u,v).map((x,i)=>x/radii[i]))),()=>color);
+    }
+    ellipsoid([-.49,.44,.18],[.40,.48,.40],[.61,.26,.24],-.22);
+    ellipsoid([.40,.49,-.11],[.38,.38,.40],[.67,.36,.29],.3);
+    // Smooth Catmull–Rom vessel paths; round tubes with optional hollow cut ends.
+    function path(points,t) {
+        const x=Math.max(0,Math.min(.999999,t))*(points.length-1),i=Math.floor(x),f=x-i;
+        const a=points[Math.max(0,i-1)],b=points[i],c=points[i+1],d=points[Math.min(points.length-1,i+2)];
+        return b.map((q,k)=>.5*((2*q)+(-a[k]+c[k])*f+(2*a[k]-5*q+4*c[k]-d[k])*f*f+(-a[k]+3*q-3*c[k]+d[k])*f*f*f));
+    }
+    function tube(points,start,end,color,hollow=false) {
+        const frame=(u,v)=>{
+            const tangent=unit(sub(path(points,Math.min(1,u+.002)),path(points,Math.max(0,u-.002))));
+            const axis=Math.abs(tangent[2])>.9?[0,1,0]:[0,0,1];
+            const a=unit(cross(tangent,axis)),b=cross(tangent,a),theta=v*2*PI;
+            return {tangent,n:add(mul(a,Math.cos(theta)),mul(b,Math.sin(theta)))};
+        };
+        const radius=u=>start+(end-start)*u;
+        const pt=(u,v)=>add(path(points,u),mul(frame(u,v).n,radius(u)));
+        mesh(gl?24:12,gl?18:10,pt,(u,v)=>frame(u,v).n,()=>color);
+        if(hollow){
+            const e=points.at(-1),t=frame(1,0).tangent;
+            mesh(2,gl?24:12,(u,v)=>add(e,mul(frame(1,v).n,end*(.68+.32*u))),()=>t,()=>mix(color,[.92,.64,.54],.32));
+            mesh(3,gl?24:12,(u,v)=>add(add(e,mul(t,-.12*u)),mul(frame(1,v).n,end*.68)),(u,v)=>mul(frame(1,v).n,-1),()=>mul(color,.48));
+        }
+    }
+    tube([[-.16,.40,-.05],[-.26,.93,-.10],[-.09,1.33,-.12],[.25,1.39,-.12],[.47,1.19,-.12]],.25,.20,[.66,.37,.30],true);
+    tube([[-.12,1.18,-.12],[-.23,1.48,-.10],[-.30,1.64,-.10]],.115,.10,[.70,.38,.31],true);
+    tube([[.10,1.33,-.12],[.08,1.61,-.14],[.06,1.73,-.14]],.115,.09,[.69,.35,.30],true);
+    tube([[.29,1.32,-.12],[.40,1.55,-.17],[.48,1.64,-.17]],.12,.09,[.67,.33,.29],true);
+    tube([[-.58,.36,-.14],[-.60,.92,-.19],[-.56,1.44,-.18]],.21,.18,[.58,.34,.31],true);
+    tube([[.03,.39,.32],[.04,.85,.41],[.35,1.00,.35],[.63,.91,.28]],.23,.17,[.63,.38,.36],true);
+    tube([[.30,.91,.35],[.02,1.02,.22],[-.36,.96,.25]],.15,.13,[.63,.35,.31],true);
+    tube([[.47,.46,-.25],[.70,.54,-.42],[.82,.62,-.45]],.16,.13,[.62,.31,.28],true);
+    // Branching coronary vessels follow the actual curved 3D surface.
+    function coronary(uv,r,c){
+        const points=uv.map(([u,v])=>{const p=body(u,v);return add(p,mul(bodyNormal(u,v,p),r*.38));});
+        tube(points,r,r*.30,c);
+    }
+    for(const shift of [0,.50]) {
+        const v=.18+shift;
+        coronary([[.24,v-.09],[.35,v],[.49,v+.06],[.65,v+.11],[.83,v+.13]],.045,[.48,.16,.14]);
+        coronary([[.36,v],[.43,v-.09],[.57,v-.14],[.70,v-.17]],.028,[.57,.22,.17]);
+        coronary([[.49,v+.06],[.55,v+.16],[.66,v+.23],[.75,v+.25]],.027,[.52,.19,.16]);
+        coronary([[.27,v-.12],[.31,v-.21],[.37,v-.28],[.44,v-.34]],.031,[.60,.26,.21]);
+        coronary([[.59,v+.08],[.70,v+.02],[.78,v-.03]],.020,[.66,.29,.23]);
+    }
+    // Canvas software renderer for browsers that disable WebGL. Same 3D mesh.
+    if (!gl) {
+        const ctx=canvas.getContext('2d'); if(!ctx)return;
+        canvas.hidden=false;fallback.setAttribute('hidden','');
+        let angle=-.75,tilt=-.09,zoom=.37,drag=null,last=0,hold=0,lastDraw=0;
+        const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+        const verts=V.length/3;
+        const triangles=[];
+        for(let i=0;i<I.length;i+=3)triangles.push([I[i],I[i+1],I[i+2],0]);
+        const px=new Float32Array(verts),py=new Float32Array(verts),pz=new Float32Array(verts),shade=new Float32Array(verts);
+        function draw(now){
+            const dt=Math.min(.3,(now-last)/1000||0);last=now;
+            if(!drag&&!reduced.matches&&now>hold)angle+=dt*2*PI/23;
+            if(now-lastDraw>65 && canvas.getBoundingClientRect().bottom>main.getBoundingClientRect().top){
+                lastDraw=now;
+                const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,1.5);
+                if(w&&h){
+                    const width=Math.round(w*dpr),height=Math.round(h*dpr);
+                    if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+                    ctx.clearRect(0,0,width,height);
+                    const co=Math.cos(angle),si=Math.sin(angle),ct=Math.cos(tilt),st=Math.sin(tilt),scale=height*zoom/2;
+                    for(let i=0;i<verts;i++){
+                        const j=i*3,x=V[j],y=V[j+1]-.16,z=V[j+2],xx=co*x+si*z,zz=-si*x+co*z;
+                        px[i]=width/2+xx*scale;py[i]=height/2-(ct*y-st*zz)*scale;pz[i]=st*y+ct*zz;
+                        const nx=co*N[j]+si*N[j+2],nz=-si*N[j]+co*N[j+2],ny=ct*N[j+1]-st*nz,nz2=st*N[j+1]+ct*nz;
+                        shade[i]=.51+.62*Math.max(0,-.35*nx+.50*ny+.79*nz2);
+                    }
+                    for(const t of triangles)t[3]=(pz[t[0]]+pz[t[1]]+pz[t[2]])/3;
+                    triangles.sort((a,b)=>a[3]-b[3]);
+                    for(const [a,b,c] of triangles){
+                        const cross=(px[b]-px[a])*(py[c]-py[a])-(py[b]-py[a])*(px[c]-px[a]);
+                        if(Math.abs(cross)<.02)continue;
+                        const f=(shade[a]+shade[b]+shade[c])/3;
+                        const color=[0,1,2].map(k=>Math.min(255,Math.round((C[3*a+k]+C[3*b+k]+C[3*c+k])/3*f*255)));
+                        ctx.fillStyle=ctx.strokeStyle=`rgb(${color.join(',')})`;ctx.lineWidth=.65;
+                        ctx.beginPath();ctx.moveTo(px[a],py[a]);ctx.lineTo(px[b],py[b]);ctx.lineTo(px[c],py[c]);ctx.closePath();ctx.fill();ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(draw);
+        }
+        canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
+        canvas.addEventListener('pointermove',e=>{if(!drag)return;angle+=(e.clientX-drag[0])*.012;tilt=Math.max(-.8,Math.min(.8,tilt+(e.clientY-drag[1])*.009));drag=[e.clientX,e.clientY];});
+        const stop=()=>{drag=null;hold=performance.now()+1100;};
+        canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
+        canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.18,Math.min(.86,zoom*Math.exp(-e.deltaY*.001)));hold=performance.now()+1100;},{passive:false});
+        canvas.addEventListener('dblclick',()=>{zoom=.37;angle=-.75;tilt=-.09;});
+        requestAnimationFrame(draw);return;
+    }
+    const vertex=`attribute vec3 aPosition,aNormal,aColor;uniform float angle,tilt,zoom,aspect;varying vec3 n,c,p;
+    vec3 rotate(vec3 q){float s=sin(angle),co=cos(angle);q=vec3(co*q.x+s*q.z,q.y,-s*q.x+co*q.z);float a=sin(tilt),b=cos(tilt);return vec3(q.x,b*q.y-a*q.z,a*q.y+b*q.z);}
+    void main(){vec3 q=rotate(aPosition-vec3(0.,.16,0.));n=rotate(aNormal);c=aColor;p=aPosition;gl_Position=vec4(q.x*zoom/aspect,q.y*zoom,-q.z*.16,1.);}`;
+    const fragment=`precision mediump float;varying vec3 n,c,p;void main(){vec3 N=normalize(n),L=normalize(vec3(-.45,.65,1.));float diff=max(dot(N,L),0.);float spec=pow(max(dot(N,normalize(L+vec3(0.,0.,1.))),0.),26.);float grain=sin(p.x*94.+p.y*47.)*sin(p.z*89.-p.y*75.)*.018;vec3 color=c*(.51+.62*diff)+vec3(.15,.10,.07)*spec+grain;gl_FragColor=vec4(color,1.);}`;
+    function shader(type,source){const sh=gl.createShader(type);gl.shaderSource(sh,source);gl.compileShader(sh);if(!gl.getShaderParameter(sh,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(sh));return sh;}
+    try {
+        const program=gl.createProgram();gl.attachShader(program,shader(gl.VERTEX_SHADER,vertex));gl.attachShader(program,shader(gl.FRAGMENT_SHADER,fragment));gl.linkProgram(program);
+        if(!gl.getProgramParameter(program,gl.LINK_STATUS))return;
+        gl.useProgram(program);
+        for(const [name,data] of [['aPosition',V],['aNormal',N],['aColor',C]]){
+            const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STATIC_DRAW);
+            const a=gl.getAttribLocation(program,name);gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,0,0);
+        }
+        const index=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,index);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(I),gl.STATIC_DRAW);
+        const uniforms=Object.fromEntries(['angle','tilt','zoom','aspect'].map(k=>[k,gl.getUniformLocation(program,k)]));
+        gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+        canvas.hidden=false;fallback.setAttribute('hidden','');
+        let angle=-.75,tilt=-.09,zoom=.37,drag=null,last=0,hold=0;
+        const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+        function render(now){
+            const dt=Math.min(.3,(now-last)/1000||0);last=now;
+            if(!drag&&!reduced.matches&&now>hold)angle+=dt*2*PI/23;
+            const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+            if(w&&h){
+                const width=Math.round(w*dpr),height=Math.round(h*dpr);
+                if(canvas.width!==width||canvas.height!==height){canvas.width=width;canvas.height=height;}
+                gl.viewport(0,0,width,height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+                gl.uniform1f(uniforms.angle,angle);gl.uniform1f(uniforms.tilt,tilt);gl.uniform1f(uniforms.zoom,zoom);gl.uniform1f(uniforms.aspect,w/h);
+                gl.drawElements(gl.TRIANGLES,I.length,gl.UNSIGNED_SHORT,0);
+            }
+            requestAnimationFrame(render);
+        }
+        canvas.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId);});
+        canvas.addEventListener('pointermove',e=>{if(!drag)return;angle+=(e.clientX-drag[0])*.012;tilt=Math.max(-.8,Math.min(.8,tilt+(e.clientY-drag[1])*.009));drag=[e.clientX,e.clientY];});
+        const stop=()=>{drag=null;hold=performance.now()+1100;};
+        canvas.addEventListener('pointerup',stop);canvas.addEventListener('pointercancel',stop);
+        canvas.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.18,Math.min(.86,zoom*Math.exp(-e.deltaY*.001)));hold=performance.now()+1100;},{passive:false});
+        canvas.addEventListener('dblclick',()=>{zoom=.37;angle=-.75;tilt=-.09;});
+        canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();canvas.hidden=true;fallback.removeAttribute('hidden');});
+        requestAnimationFrame(render);
+    } catch(error) { console.warn('3D rendering unavailable:',error.message); }
+})();
+
+</script>
+
+</body>
+</html>
